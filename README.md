@@ -237,5 +237,6 @@ Relancez ensuite `python construire.py`. Sans `skin.apptv.zip`, il reconstruit t
 | Thème dérivé d'[AppTV](https://github.com/wyrm65/skin.apptv), par Wyrm | [Apache 2.0](theme/sources/apptv/LICENSE.txt) |
 | Police [Inter](https://rsms.me/inter/) | [OFL](extensions/jellyfin/script.applekodi/resources/fonts/OFL-Inter.txt) |
 | Police InterCJKSC ([Spoqa Han Sans](https://github.com/spoqa/spoqa-han-sans) + Inter), reprise d'AppTV | [OFL](theme/sources/apptv/fonts/OFL-InterCJKSC.txt) |
+| Avatars : [Noto Emoji](https://github.com/googlefonts/noto-emoji), par Google | [Apache 2.0](https://github.com/googlefonts/noto-emoji/blob/main/LICENSE) |
 | [Segno](https://github.com/heuer/segno) (QR codes) | [BSD](extensions/youtube/script.applekodi.youtube/resources/lib/segno/LICENSE) |
 

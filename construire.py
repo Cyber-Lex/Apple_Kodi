@@ -50,6 +50,7 @@ def zip_theme(apptv):
     n = THEME / "construction"; v = version(n)
     with zipfile.ZipFile(apptv) as z: c = {i.filename.removeprefix("skin.apptv/"): z.read(i) for i in z.infolist() if not i.is_dir() and i.filename.startswith("skin.apptv/")}
     if "addon.xml" not in c or ET.fromstring(c["addon.xml"]).get("version") != v: sys.exit(f"Il faut le fichier skin.apptv.zip d'AppTV {v}.")
+    c = {k: v for k, v in c.items() if not k.startswith("extras/homeicons/")}      # sources/ a les siennes, sans les logos de marques
     for d in ("extras", "fonts"): c |= {f"{d}/{k}": f for k, f in fichiers(THEME / "sources/apptv" / d).items()}
     c |= fichiers(n) | {f"fonts/{f.name}": f for f in (EXT / "jellyfin/script.applekodi/resources/fonts").glob("Inter-*.ttf")}
     zipper("skin.applekodi.tv", v, c)
