@@ -6,7 +6,7 @@ def img(x,y,w,h,t,extra="",diff=None,border=None,col=None,vis=None,cid=None):
     at=(f' diffuse="{diff}.png"' if diff else "")+(f' border="{border}"' if border else "")
     tx=t if ("$" in t or t=="-") else t+".png"
     return (f'<control type="image"{f" id=\"{cid}\"" if cid else ""}><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height>'
-      f'<texture{at}{" background=\"true\"" if "$" in t and "Property" in t or "ListItem.Art" in t else ""}>{tx}</texture>'
+      f'<texture{at}{" background=\"true\"" if "$" in t and "Property" in t and not t.startswith("num_") or "ListItem.Art" in t else ""}>{tx}</texture>'
       +(f'<colordiffuse>{col}</colordiffuse>' if col else "")+(f'<visible>{vis}</visible>' if vis else "")+extra+'</control>')
 def lab(x,y,w,h,t,font,col="FFFFFFFF",al="left",extra="",vis=None,typ="label"):
     return (f'<control type="{typ}"><left>{x}</left><top>{y}</top><width>{w}</width><height>{h}</height><font>{font}</font><textcolor>{col}</textcolor>'

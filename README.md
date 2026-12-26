@@ -19,6 +19,27 @@
 
 ---
 
+## Aperçu
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/captures/accueil.jpg" alt="Accueil"><br>Accueil</td>
+    <td width="50%" align="center"><img src="docs/captures/jellyfin.jpg" alt="Application Jellyfin"><br>Application Jellyfin</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/captures/jellyfin-top10.jpg" alt="Top 10 de Jellyfin"><br>Top 10 de Jellyfin</td>
+    <td width="50%" align="center"><img src="docs/captures/youtube.jpg" alt="Application YouTube"><br>Application YouTube</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/captures/parametres.jpg" alt="Paramètres"><br>Paramètres</td>
+    <td width="50%" align="center"><img src="docs/captures/quitter.jpg" alt="Écran Quitter"><br>Écran Quitter</td>
+  </tr>
+</table>
+
+<sub>Captures faites dans Kodi 21.2, avec le serveur de démonstration de Jellyfin et les films libres de Blender Studio.</sub>
+
+---
+
 ## Sommaire
 
 - [Le projet](#le-projet)
