@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings>
+  <category label="Cast">
+    <setting id="cast" type="bool" label="Recevoir les vidéos envoyées depuis l'app YouTube (bouton Cast)" default="true"/>
+    <setting id="cast_nom" type="text" label="Nom affiché dans le bouton Cast" default="Apple Kodi TV"/>
+    <setting type="action" label="Associer un téléphone avec un code TV" action="RunScript(script.applekodi.youtube,code)"/>
+  </category>
+  <category label="Lecteur">
+    <setting id="barre" type="bool" label="Barre de lecture façon YouTube pendant les vidéos" default="true"/>
+  </category>
+</settings>

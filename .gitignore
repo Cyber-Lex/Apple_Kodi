@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+# Générés par construire.py
+dist/
+theme/construction/
+# Gardés en local, jamais publiés
+archives/
+vm/
+raspberry/

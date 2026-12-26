@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_fr\n"
+
+msgctxt "#30001"
+msgid "Account"
+msgstr "Compte"
+
+msgctxt "#30002"
+msgid "Server address (http://…:8096)"
+msgstr "Adresse du serveur (http://…:8096)"
+
+msgctxt "#30003"
+msgid "User name"
+msgstr "Nom d'utilisateur"
+
+msgctxt "#30004"
+msgid "Sign in"
+msgstr "Se connecter"
+
+msgctxt "#30005"
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+msgctxt "#30010"
+msgid "Playback"
+msgstr "Lecture"
+
+msgctxt "#30011"
+msgid "Let the server convert AV1"
+msgstr "Faire convertir l'AV1 par le serveur"
+
+msgctxt "#30012"
+msgid "Maximum bitrate"
+msgstr "Débit maximal"
+
+msgctxt "#30013"
+msgid "Keep enabled on devices without an AV1 decoder."
+msgstr "À laisser activé sur les appareils sans décodeur AV1."
+
+msgctxt "#30014"
+msgid "Original"
+msgstr "Original"
+
+msgctxt "#30015"
+msgid "40 Mbps"
+msgstr "40 Mbit/s"
+
+msgctxt "#30016"
+msgid "20 Mbps"
+msgstr "20 Mbit/s"
+
+msgctxt "#30017"
+msgid "8 Mbps"
+msgstr "8 Mbit/s"
+
+msgctxt "#30020"
+msgid "Appearance"
+msgstr "Apparence"
+
+msgctxt "#30021"
+msgid "Rotate the banner"
+msgstr "Faire défiler la bannière"
+
+msgctxt "#30022"
+msgid "Install the Inter font in the skin"
+msgstr "Installer la police Inter dans le thème"
+
+msgctxt "#30023"
+msgid "Adds the font to the active skin. Repeat after a skin update."
+msgstr "Ajoute la police au thème Kodi actif. À refaire après une mise à jour du thème."
+

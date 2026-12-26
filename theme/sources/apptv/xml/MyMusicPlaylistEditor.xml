@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<views>50</views>
+	<onload>ClearProperty(ShowScreenSettings,home)</onload>
+	<onunload>ClearProperty(ShowScreenSettings,home)</onunload>
+	<menucontrol>9000</menucontrol>
+	<include>window-openclose</include>
+	<visible>Window.IsTopMost(musicplaylisteditor)</visible>
+	<controls>
+		<control type="group">
+			<!-- Dim screen for fake Screen settings dialog -->
+			<animation effect="fadediffuse" start="FFFFFFFF" end="FF404040" time="100" condition="$EXP[isEnabledScreenSettings]">Conditional</animation>
+			<include>background</include>
+			<control type="group">
+				<visible>!$EXP[isActiveFullscreenWindow]</visible>
+				<include>overlayed-windowfade</include>
+				<control type="label"><!-- Playlist editor title -->
+					<left>1400</left>
+					<top>30</top>
+					<width>465</width>
+					<height>48</height>
+					<label>$LOCALIZE[31227]</label>
+					<font>apptv30</font>
+				</control>
+				<control type="image">
+					<left>519</left>
+					<top>578</top>
+					<width>878</width>
+					<height>6</height>
+					<texture>separator.png</texture>
+					<colordiffuse>ProgressBarColor</colordiffuse>
+					<animation effect="rotate" center="auto" end="-90" condition="true">Conditional</animation>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>135</top>
+					<width>100%</width>
+					<height>6</height>
+					<texture>separator.png</texture>
+					<colordiffuse>ProgressBarColor</colordiffuse>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>195</top>
+					<width>100%</width>
+					<height>6</height>
+					<texture>separator.png</texture>
+					<colordiffuse>ProgressBarColor</colordiffuse>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>1016</top>
+					<width>100%</width>
+					<height>6</height>
+					<texture>separator.png</texture>
+					<colordiffuse>ProgressBarColor</colordiffuse>
+				</control>
+				<!-- Markers for off screen menu items -->
+				<include content="page-offscreen-vertical">
+					<param name="indicator1left" value="468"/>
+					<param name="indicator1top" value="208"/>
+					<param name="indicator2left" value="468"/>
+					<param name="indicator2top" value="984"/>
+					<param name="indicatorsize" value="24"/>
+					<param name="indicatorcontainer" value="50"/>
+				</include>
+				<control type="list" id="50">
+					<left>30</left>
+					<top>235</top>
+					<width>900</width>
+					<height>748</height>
+					<onleft>9000</onleft>
+					<onright>100</onright>
+					<onup>50</onup>
+					<ondown>50</ondown>
+					<itemlayout height="68">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>900</width>
+							<height>68</height>
+							<texture border="18">button-default.png</texture>
+						</control>
+						<control type="label">
+							<left>10</left>
+							<top>16</top>
+							<width>740</width>
+							<height>36</height>
+							<font>apptv20</font>
+							<selectedcolor>listselected-text</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>752</left>
+							<top>16</top>
+							<width>142</width>
+							<height>36</height>
+							<font>apptv18</font>
+							<align>right</align>
+							<selectedcolor>listselected-text</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+					</itemlayout>
+					<focusedlayout height="68">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>900</width>
+							<height>68</height>
+							<texture border="18">button-default-focus.png</texture>
+							<animation effect="fade" start="100" end="60" time="0" condition="!Control.HasFocus(50)">Conditional</animation>
+						</control>
+						<control type="label">
+							<left>10</left>
+							<top>16</top>
+							<width>740</width>
+							<height>36</height>
+							<font>apptv20</font>
+							<selectedcolor>listselected-text</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>752</left>
+							<top>16</top>
+							<width>142</width>
+							<height>36</height>
+							<font>apptv18</font>
+							<align>right</align>
+							<selectedcolor>listselected-text</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+					</focusedlayout>
+				</control>
+				<!-- Markers for off screen menu items -->
+				<include content="page-offscreen-vertical">
+					<param name="indicator1left" value="1428"/>
+					<param name="indicator1top" value="208"/>
+					<param name="indicator2left" value="1428"/>
+					<param name="indicator2top" value="984"/>
+					<param name="indicatorsize" value="24"/>
+					<param name="indicatorcontainer" value="100"/>
+				</include>
+				<control type="list" id="100">
+					<left>990</left>
+					<top>235</top>
+					<width>900</width>
+					<height>748</height>
+					<onleft>50</onleft>
+					<onright>9000</onright>
+					<onup>100</onup>
+					<ondown>100</ondown>
+					<itemlayout height="68">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>900</width>
+							<height>68</height>
+							<texture border="18">button-default.png</texture>
+						</control>
+						<control type="label">
+							<left>10</left>
+							<top>16</top>
+							<width>740</width>
+							<height>36</height>
+							<font>apptv20</font>
+							<selectedcolor>listselected-text</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>752</left>
+							<top>16</top>
+							<width>142</width>
+							<height>36</height>
+							<font>apptv18</font>
+							<align>right</align>
+							<selectedcolor>listselected-text</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+					</itemlayout>
+					<focusedlayout height="68">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>900</width>
+							<height>68</height>
+							<texture border="18">button-default-focus.png</texture>
+							<animation effect="fade" start="100" end="60" time="0" condition="!Control.HasFocus(100)">Conditional</animation>
+						</control>
+						<control type="label">
+							<left>10</left>
+							<top>16</top>
+							<width>740</width>
+							<height>36</height>
+							<font>apptv20</font>
+							<selectedcolor>listselected-text</selectedcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>752</left>
+							<top>16</top>
+							<width>142</width>
+							<height>36</height>
+							<font>apptv18</font>
+							<align>right</align>
+							<selectedcolor>listselected-text</selectedcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+					</focusedlayout>
+				</control>
+				<control type="label"><!-- Music label -->
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>36</height>
+					<font>apptv23</font>
+					<label>$LOCALIZE[31030] $INFO[Container(50).NumItems,(,)]</label>
+				</control>
+				<control type="label"><!-- Playlist label -->
+					<left>1000</left>
+					<top>150</top>
+					<width>900</width>
+					<height>36</height>
+					<font>apptv23</font>
+					<label>$LOCALIZE[31659] $INFO[Container(100).NumItems,(,)]</label>
+				</control>
+				<!-- Show a iOS style page indicator to show which focus group has the current focus -->
+				<!-- Focus group can be hidden or shown but is potentially focusable, that is it has not be disabled -->
+				<control type="group">
+					<include content="page-indicator">
+						<param name="indicatorleft" value="864" />
+						<param name="indicatortop" value="0" />
+						<param name="indicatorwidth" value="192" />
+						<param name="indicatorheight" value="48" />
+						<param name="indicatororientation" value="horizontal" />
+						<param name="grp1indicate" value="[ControlGroup(9000).HasFocus()]" />
+						<param name="grp1visible" value="[!Skin.HasSetting(lock-screensettings)]" />
+						<param name="grp2indicate" value="[Control.HasFocus(50)]" />
+						<param name="grp2visible" value="[Control.IsVisible(50)]" />
+						<param name="grp3indicate" value="[Control.HasFocus(100)]" />
+						<param name="grp3visible" value="[Control.IsVisible(100)]" />
+					</include>
+				</control>
+				<include>touch-controls</include>
+			</control>
+		</control>
+		<control type="group"><!-- Screen Settings Menu -->
+			<left>0</left>
+			<top>1080</top>
+			<include>screen-settings</include>
+			<!-- Dialog background and title -->
+			<include content="dialogbackground-common">
+				<param name="dialogleft" value="622"/>
+				<param name="dialogtop" value="114"/>
+				<param name="dialogwidth" value="672"/>
+				<param name="dialogheight" value="820"/>
+				<param name="headingwidth" value="639"/>
+				<param name="headinglabel" value="$LOCALIZE[31557]$INFO[Container(9000).NumItems, (,)]"/>
+			</include>
+			<include content="dialog-touchclose">
+				<param name="closeleft" value="1262"/>
+				<param name="closetop" value="98"/>
+				<param name="onclickcondition1" value="!String.IsEqual(Window(home).Property(ShowScreenSettings),show)"/>
+				<param name="onclickaction1" value="SetProperty(ShowScreenSettings,show,home)"/>
+				<param name="onclickcondition2" value="String.IsEqual(Window(home).Property(ShowScreenSettings),show)"/>
+				<param name="onclickaction2" value="ClearProperty(ShowScreenSettings,home)"/>
+			</include>
+			<include content="page-offscreen-vertical">
+				<param name="indicator1left" value="942"/>
+				<param name="indicator1top" value="180"/>
+				<param name="indicator2left" value="942"/>
+				<param name="indicator2top" value="898"/>
+				<param name="indicatorsize" value="32"/>
+				<param name="indicatorcontainer" value="9000"/>
+			</include>
+			<control type="grouplist" id="9000">
+				<defaultcontrol>6</defaultcontrol>
+				<left>638</left>
+				<top>206</top>
+				<width>640</width>
+				<height>700</height>
+				<itemgap>0</itemgap>
+				<onright>ClearProperty(ShowScreenSettings,home)</onright>
+				<onright>100</onright>
+				<onleft>ClearProperty(ShowScreenSettings,home)</onleft>
+				<onleft>50</onleft>
+				<control type="button" id="6"><!-- Open button -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[502]</label>
+				</control>
+				<control type="button" id="7"><!-- Save button -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[190]</label>
+				</control>
+				<control type="button" id="8"><!-- Clear button -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[192]</label>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

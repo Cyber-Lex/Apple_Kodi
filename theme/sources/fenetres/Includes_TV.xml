@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Apple Kodi TV : gabarits communs (valeurs centralisées). Couleurs : colors/Defaults.xml (tv_*), polices : Font.xml (tv_*). -->
+<includes>
+	<!-- Mesures (px, grille de 8) -->
+	<constant name="tv_marge_x">96</constant>
+	<constant name="tv_marge_y">64</constant>
+	<constant name="tv_rayon_bord">48</constant>
+	<!-- Durées (ms) -->
+	<constant name="tv_t_focus">180</constant>
+	<constant name="tv_t_ouvre">250</constant>
+	<constant name="tv_t_ferme">180</constant>
+	<constant name="tv_t_fond">500</constant>
+
+	<!-- Ouverture / fermeture de fenêtre : fondu + zoom 0,96 → 1 -->
+	<include name="tv-ouverture">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="250" tween="cubic" easing="out"/>
+			<effect type="zoom" start="96" end="100" time="250" center="auto" tween="cubic" easing="out"/>
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="180" tween="sine" easing="in"/>
+			<effect type="zoom" start="100" end="98" time="180" center="auto" tween="sine" easing="in"/>
+		</animation>
+	</include>
+	<!-- Focus : zoom doux (paramètres : centre, taux) -->
+	<include name="tv-zoom-focus">
+		<param name="centre">auto</param>
+		<param name="taux">110</param>
+		<param name="condition">true</param>
+		<definition>
+			<animation effect="zoom" start="100" end="$PARAM[taux]" center="$PARAM[centre]" time="180" tween="cubic" easing="out" reversible="true" condition="$PARAM[condition]">Conditional</animation>
+		</definition>
+	</include>
+	<!-- Panneau de verre sombre arrondi -->
+	<include name="tv-verre">
+		<param name="gauche">0</param><param name="haut">0</param><param name="largeur">400</param><param name="hauteur">200</param>
+		<param name="texture">tv/verre.png</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[gauche]</left><top>$PARAM[haut]</top><width>$PARAM[largeur]</width><height>$PARAM[hauteur]</height>
+				<texture border="48">$PARAM[texture]</texture>
+			</control>
+		</definition>
+	</include>
+	<!-- Ombre douce sous un élément (x, y, l, h de l'élément) -->
+	<include name="tv-ombre">
+		<param name="gauche">0</param><param name="haut">0</param><param name="largeur">304</param><param name="hauteur">171</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[gauche]</left><top>$PARAM[haut]</top><width>$PARAM[largeur]</width><height>$PARAM[hauteur]</height>
+				<texture border="64">tv/ombre.png</texture>
+			</control>
+		</definition>
+	</include>
+	<!-- Heure en haut à droite -->
+	<include name="tv-heure">
+		<control type="label">
+			<right>tv_marge_x</right><top>48</top><width>300</width><height>44</height>
+			<align>right</align><aligny>center</aligny>
+			<font>tv_heure</font><textcolor>tv_texte</textcolor><shadowcolor>66000000</shadowcolor>
+			<label>$INFO[System.Time(hh:mm)]</label>
+		</control>
+	</include>
+	<!-- Titre de rangée -->
+	<include name="tv-titre-rangee">
+		<param name="texte"></param>
+		<definition>
+			<control type="label">
+				<left>tv_marge_x</left><top>0</top><width>1400</width><height>48</height>
+				<aligny>center</aligny><font>tv_rangee</font><textcolor>tv_texte</textcolor><shadowcolor>66000000</shadowcolor>
+				<label>$PARAM[texte]</label>
+			</control>
+		</definition>
+	</include>
+	<!-- Image d'une vignette paysage -->
+	<variable name="TVCarteImage">
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="TVCarteTitre">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle,, · ]$INFO[ListItem.Season,S]$INFO[ListItem.Episode,E]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<!-- Focus v2 : vraies transitions à la prise et à la perte du focus (à placer dans un focusedlayout) -->
+	<include name="tv-focus-zoom">
+		<param name="centre">auto</param><param name="taux">110</param>
+		<definition>
+			<animation effect="zoom" start="100" end="$PARAM[taux]" center="$PARAM[centre]" time="200" tween="cubic" easing="out">Focus</animation>
+			<animation effect="zoom" start="$PARAM[taux]" end="100" center="$PARAM[centre]" time="180" tween="cubic" easing="out">Unfocus</animation>
+		</definition>
+	</include>
+	<include name="tv-focus-fondu">
+		<animation effect="fade" start="0" end="100" time="200" tween="sine" easing="out">Focus</animation>
+		<animation effect="fade" start="100" end="0" time="140" tween="sine" easing="out">Unfocus</animation>
+	</include>
+	<!-- Ombre portée du focus : gauche/haut = position de l'élément - 88 ; taille = élément + 176 -->
+	<include name="tv-ombre-focus">
+		<param name="gauche">-48</param><param name="haut">-48</param><param name="largeur">480</param><param name="hauteur">347</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[gauche]</left><top>$PARAM[haut]</top><width>$PARAM[largeur]</width><height>$PARAM[hauteur]</height>
+				<texture border="132">tv/ombre-focus.png</texture>
+				<include>tv-focus-fondu</include>
+			</control>
+		</definition>
+	</include>
+	<!-- Logo posé sur la vignette quand l'image est un fond sans titre -->
+	<variable name="TVCarteLogo">
+		<value condition="!String.IsEqual(ListItem.DBType,episode) + String.IsEmpty(ListItem.Art(landscape)) + !String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(clearlogo)]</value>
+	</variable>
+	<!-- Contenu d'une vignette 384x216 placée en (40,32) -->
+	<include name="tv-carte">
+		<param name="progression">false</param>
+		<definition>
+			<control type="image">
+				<left>40</left><top>32</top><width>384</width><height>216</height>
+				<aspectratio>scale</aspectratio><fadetime>200</fadetime>
+				<texture background="true" diffuse="tv/masque-384x216.png" fallback="tv/fond-neutre.jpg">$VAR[TVCarteImage]</texture>
+			</control>
+			<control type="image">
+				<left>40</left><top>32</top><width>384</width><height>216</height>
+				<texture>tv/pied-384x216.png</texture>
+				<visible>!String.IsEqual(ListItem.DBType,episode) + String.IsEmpty(ListItem.Art(landscape)) + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
+			</control>
+			<control type="image">
+				<left>40</left><top>32</top><width>384</width><height>216</height>
+				<texture>tv/pied-court-384x216.png</texture>
+				<visible>$PARAM[progression] + Integer.IsGreater(ListItem.Property(pct),0)</visible>
+			</control>
+			<control type="image">
+				<left>64</left><top>146</top><width>208</width><height>72</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>200</fadetime>
+				<texture background="true">$VAR[TVCarteLogo]</texture>
+			</control>
+			<control type="image">
+				<left>40</left><top>32</top><width>384</width><height>216</height>
+				<texture>tv/lisere-384x216.png</texture>
+			</control>
+			<control type="progress">
+				<left>64</left><top>226</top><width>336</width><height>6</height>
+				<texturebg border="3">tv/barre-fond.png</texturebg><midtexture border="3">tv/barre-plein.png</midtexture>
+				<info>ListItem.Property(pct)</info>
+				<visible>$PARAM[progression] + Integer.IsGreater(ListItem.Property(pct),0)</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Rangée de vignettes paysage 384x216 (rayon 24) -->
+	<include name="tv-rangee">
+		<param name="id"/><param name="titre"/><param name="contenu"/><param name="limite">20</param><param name="progression">false</param><param name="haut">0</param><param name="bas">0</param><param name="cacher">false</param>
+		<definition>
+			<control type="group" id="$PARAM[id]1">
+				<height>360</height>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+				<animation effect="fade" start="100" end="0" time="200" condition="$PARAM[cacher]">Conditional</animation>
+				<include content="tv-titre-rangee"><param name="texte" value="$PARAM[titre]"/></include>
+				<control type="list" id="$PARAM[id]">
+					<onback>SetFocus(9000)</onback>
+					<left>56</left><top>32</top><width>1864</width><height>320</height>
+					<orientation>horizontal</orientation>
+					<onup>$PARAM[haut]</onup><ondown>$PARAM[bas]</ondown>
+					<scrolltime tween="cubic" easing="out">280</scrolltime>
+					<preloaditems>3</preloaditems>
+					<itemlayout width="424" height="320">
+						<include content="tv-carte"><param name="progression" value="$PARAM[progression]"/></include>
+					</itemlayout>
+					<focusedlayout width="424" height="320">
+						<control type="group">
+							<include content="tv-focus-zoom"><param name="centre" value="232,140"/><param name="taux" value="110"/></include>
+							<include content="tv-ombre-focus"><param name="gauche" value="-48"/><param name="haut" value="-56"/><param name="largeur" value="560"/><param name="hauteur" value="392"/></include>
+							<include content="tv-carte"><param name="progression" value="$PARAM[progression]"/></include>
+							<control type="image">
+								<left>40</left><top>32</top><width>384</width><height>216</height>
+								<texture>tv/eclat-384x216.png</texture>
+								<include>tv-focus-fondu</include>
+							</control>
+						</control>
+						<control type="label">
+							<left>40</left><top>270</top><width>384</width><height>36</height>
+							<align>center</align><aligny>center</aligny>
+							<font>tv_second_fort</font><textcolor>tv_texte</textcolor><shadowcolor>66000000</shadowcolor>
+							<label>$VAR[TVCarteTitre]</label>
+							<scroll>true</scroll>
+							<include>tv-focus-fondu</include>
+						</control>
+					</focusedlayout>
+					<content limit="$PARAM[limite]" target="videos">$PARAM[contenu]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- Lecture : état, vitesse, titre, temps -->
+	<variable name="TVEtatLecture">
+		<value condition="Player.Caching + !Player.Paused">tv/anneau.png</value>
+		<value condition="Player.Paused">tv/etat-pause.png</value>
+		<value condition="Player.Forwarding">tv/etat-avance.png</value>
+		<value condition="Player.Rewinding">tv/etat-recul.png</value>
+		<value>tv/etat-lecture.png</value>
+	</variable>
+	<variable name="TVVitesse">
+		<value condition="Player.Forwarding2x | Player.Rewinding2x">2×</value>
+		<value condition="Player.Forwarding4x | Player.Rewinding4x">4×</value>
+		<value condition="Player.Forwarding8x | Player.Rewinding8x">8×</value>
+		<value condition="Player.Forwarding16x | Player.Rewinding16x">16×</value>
+		<value condition="Player.Forwarding32x | Player.Rewinding32x">32×</value>
+		<value condition="Player.Caching + !Player.Paused">$INFO[Player.CacheLevel,,%]</value>
+	</variable>
+	<variable name="TVTitreLecture">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season, · S]$INFO[VideoPlayer.Episode,E]$INFO[VideoPlayer.Title, · ]</value>
+		<value condition="Player.HasVideo">$INFO[VideoPlayer.Title]</value>
+		<value>$INFO[MusicPlayer.Artist,, · ]$INFO[MusicPlayer.Title]</value>
+	</variable>
+	<variable name="TVTempsEcoule">
+		<value condition="VideoPlayer.Content(LiveTV)">$INFO[PVR.EpgEventElapsedTime]</value>
+		<value condition="!String.IsEmpty(Player.SeekTime) + [Player.Seeking | Player.DisplayAfterSeek]">$INFO[Player.SeekTime]</value>
+		<value>$INFO[Player.Time]</value>
+	</variable>
+	<variable name="TVTempsRestant">
+		<value condition="VideoPlayer.Content(LiveTV)">-$INFO[PVR.EpgEventRemainingTime]$INFO[PVR.EpgEventFinishTime,   ·   fin à ,]</value>
+		<value>-$INFO[Player.TimeRemaining]$INFO[Player.FinishTime,   ·   fin à ,]</value>
+	</variable>
+</includes>

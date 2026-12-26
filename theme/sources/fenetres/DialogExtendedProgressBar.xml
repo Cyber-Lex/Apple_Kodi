@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Apple Kodi TV : progression en arrière-plan = pilule de verre en haut à droite -->
+<window>
+	<controls>
+		<control type="group">
+			<right>tv_marge_x</right><top>48</top><width>720</width><height>128</height>
+			<visible>![Window.IsVisible(startup) | Window.IsVisible(notification) | Window.IsVisible(busydialog) | Window.IsVisible(sliderdialog) | Window.IsVisible(volumebar) | Window.IsVisible(seekbar) | Window.IsVisible(fullscreenvideo) | Window.IsVisible(selectdialog)]</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<include content="tv-verre"><param name="largeur" value="720"/><param name="hauteur" value="128"/><param name="texture" value="tv/verre-dense.png"/></include>
+			<control type="label" id="30">
+				<left>32</left><top>16</top><width>656</width><height>38</height>
+				<font>tv_libelle_fort</font><textcolor>tv_texte</textcolor><shadowcolor>00000000</shadowcolor>
+			</control>
+			<control type="label" id="31">
+				<left>32</left><top>52</top><width>656</width><height>34</height><haspath>true</haspath>
+				<font>tv_second</font><textcolor>tv_texte2</textcolor><shadowcolor>00000000</shadowcolor>
+			</control>
+			<control type="progress" id="32">
+				<left>32</left><top>96</top><width>656</width><height>6</height>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_gb\n"
+
+msgctxt "#30001"
+msgid "Account"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Server address (http://…:8096)"
+msgstr ""
+
+msgctxt "#30003"
+msgid "User name"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Sign in"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Sign out"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Let the server convert AV1"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Maximum bitrate"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Keep enabled on devices without an AV1 decoder."
+msgstr ""
+
+msgctxt "#30014"
+msgid "Original"
+msgstr ""
+
+msgctxt "#30015"
+msgid "40 Mbps"
+msgstr ""
+
+msgctxt "#30016"
+msgid "20 Mbps"
+msgstr ""
+
+msgctxt "#30017"
+msgid "8 Mbps"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Appearance"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Rotate the banner"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Install the Inter font in the skin"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Adds the font to the active skin. Repeat after a skin update."
+msgstr ""
+

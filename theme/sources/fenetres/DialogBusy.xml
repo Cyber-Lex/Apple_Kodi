@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Apple Kodi TV : chargement = anneau fin centré, sans texte ni voile -->
+<window>
+	<onload condition="!String.IsEmpty(Window(videos).Property(PlayingBackgroundMedia))">Dialog.Close(all,true)</onload>
+	<animation effect="fade" time="250" delay="1000">WindowOpen</animation>
+	<animation effect="fade" time="150">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<left>924</left><top>504</top><width>72</width><height>72</height>
+			<texture>tv/anneau.png</texture>
+			<animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+		</control>
+		<control type="progress" id="10">
+			<left>848</left><top>600</top><width>224</width><height>6</height>
+		</control>
+	</controls>
+</window>

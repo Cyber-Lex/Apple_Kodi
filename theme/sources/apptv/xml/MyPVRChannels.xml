@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>50</defaultcontrol>
+	<menucontrol>9000</menucontrol>
+	<views>50</views>
+	<onload>ClearProperty(ShowScreenSettings,home)</onload>
+	<onunload>ClearProperty(ShowScreenSettings,home)</onunload>
+	<visible>Window.IsTopMost(tvchannels) | Window.IsTopMost(radiochannels)</visible>
+	<controls>
+		<control type="group">
+			<!-- Dim screen for fake Screen settings dialog -->
+			<animation effect="fadediffuse" start="FFFFFFFF" end="FF404040" time="100" condition="$EXP[isEnabledScreenSettings]">Conditional</animation>
+			<include>background</include>
+			<control type="group">
+				<visible>!$EXP[isActiveFullscreenWindow]</visible>
+				<include>overlayed-windowfade</include>
+				<include content="screen-name">
+					<param name="screenlabel" value="$VAR[PVRHeading]"/>
+					<param name="listitems" value="Container.NumItems"/>
+				</include>
+				<include file="View-PVR.xml">PVRListView</include>
+				<!-- Show a iOS style page indicator to show which focus group has the current focus -->
+				<!-- Focus group can be hidden or shown but is potentially focusable, that is it has not be disabled -->
+				<control type="group">
+					<include content="page-indicator">
+						<param name="indicatorleft" value="864" />
+						<param name="indicatortop" value="0" />
+						<param name="indicatorwidth" value="192" />
+						<param name="indicatorheight" value="48" />
+						<param name="indicatororientation" value="horizontal" />
+						<param name="grp1indicate" value="[ControlGroup(9000).HasFocus()|String.IsEqual(Window(home).Property(ShowScreenSettings),show)]" />
+						<param name="grp1visible" value="[!Skin.HasSetting(lock-screensettings)]" />
+						<param name="grp2indicate" value="[Control.HasFocus(50)]" />
+						<param name="grp2visible" value="[Control.IsVisible(50)]+[!Skin.HasSetting(lock-screensettings)|$EXP[isEnabledScrollbar]]" />
+						<param name="grp3indicate" value="[Control.HasFocus(27)]" />
+						<param name="grp3visible" value="[$EXP[isEnabledScrollbar]]" />
+					</include>
+				</control>
+				<include>touch-controls</include>
+				<include>PVRChannelNumberInput</include>
+			</control>
+		</control>
+		<control type="group"><!-- Screen Settings Menu -->
+			<left>0</left>
+			<top>1080</top>
+			<include>screen-settings</include>
+			<!-- Dialog background and title -->
+			<include content="dialogbackground-common">
+				<param name="dialogleft" value="622"/>
+				<param name="dialogtop" value="114"/>
+				<param name="dialogwidth" value="672"/>
+				<param name="dialogheight" value="820"/>
+				<param name="headingwidth" value="639"/>
+				<param name="headinglabel" value="$LOCALIZE[31557]$INFO[Container(9000).NumItems, (,)]"/>
+			</include>
+			<include content="dialog-touchclose">
+				<param name="closeleft" value="1262"/>
+				<param name="closetop" value="98"/>
+				<param name="onclickcondition1" value="!String.IsEqual(Window(home).Property(ShowScreenSettings),show)"/>
+				<param name="onclickaction1" value="SetProperty(ShowScreenSettings,show,home)"/>
+				<param name="onclickcondition2" value="String.IsEqual(Window(home).Property(ShowScreenSettings),show)"/>
+				<param name="onclickaction2" value="ClearProperty(ShowScreenSettings,home)"/>
+			</include>
+			<include content="page-offscreen-vertical">
+				<param name="indicator1left" value="942"/>
+				<param name="indicator1top" value="180"/>
+				<param name="indicator2left" value="942"/>
+				<param name="indicator2top" value="898"/>
+				<param name="indicatorsize" value="32"/>
+				<param name="indicatorcontainer" value="9000"/>
+			</include>
+			<control type="grouplist" id="9000">
+				<defaultcontrol>3</defaultcontrol>
+				<left>638</left>
+				<top>206</top>
+				<width>640</width>
+				<height>700</height>
+				<itemgap>0</itemgap>
+				<onright>ClearProperty(ShowScreenSettings,home)</onright>
+				<onright>50</onright>
+				<onleft>ClearProperty(ShowScreenSettings,home)</onleft>
+				<onleft>50</onleft>
+				<control type="button" id="3"><!-- Sort by button -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[103]</label>
+				</control>
+				<control type="togglebutton" id="4"><!-- Sort direction button -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[21429]: $LOCALIZE[21430]</label>
+					<altlabel>$LOCALIZE[21429]: $LOCALIZE[21431]</altlabel>
+				</control>
+				<control type="button" id="28"><!--Change Channel Groups-->
+					<include>settings-screen-common</include>
+				</control>
+				<control type="radiobutton" id="31"><!-- Filter -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[587]</label>
+					<selected>Container.Filtered</selected>
+					<onclick>right</onclick>
+					<visible>Window.IsActive(tvchannels) | Window.IsActive(radiochannels)</visible>
+				</control>
+				<control type="radiobutton" id="5"><!-- Group recordings by folder structure -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[19270]</label>
+					<visible>Window.IsActive(tvrecordings) | Window.IsActive(radiorecordings)</visible>
+				</control>
+				<control type="radiobutton" id="6"><!-- Show hidden channels -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[19051]</label>
+					<visible>Window.IsActive(tvchannels) | Window.IsActive(radiochannels)</visible>
+				</control>
+				<control type="button" id="902"><!-- Guide -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[22020]</label>
+					<onclick>SetFocus(50)</onclick>
+					<onclick condition="String.IsEqual(Window(home).Property(ShowScreenSettings),show)">ClearProperty(ShowScreenSettings,home)</onclick>
+					<onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(tvguide)</onclick>
+					<onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(radioguide)</onclick>
+				</control>
+				<control type="button" id="903"><!-- Recordings -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[19163]</label>
+					<onclick>SetFocus(50)</onclick>
+					<onclick condition="String.IsEqual(Window(home).Property(ShowScreenSettings),show)">ClearProperty(ShowScreenSettings,home)</onclick>
+					<onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(tvrecordings)</onclick>
+					<onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(radiorecordings)</onclick>
+				</control>
+				<control type="button" id="904"><!-- Search -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[137]</label>
+					<onclick>SetFocus(50)</onclick>
+					<onclick condition="String.IsEqual(Window(home).Property(ShowScreenSettings),show)">ClearProperty(ShowScreenSettings,home)</onclick>
+					<onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(tvsearch)</onclick>
+					<onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(radiosearch)</onclick>
+				</control>
+				<control type="button" id="905"><!-- Timers -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[19040]</label>
+					<onclick>SetFocus(50)</onclick>
+					<onclick condition="String.IsEqual(Window(home).Property(ShowScreenSettings),show)">ClearProperty(ShowScreenSettings,home)</onclick>
+					<onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(tvtimers)</onclick>
+					<onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(radiotimers)</onclick>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

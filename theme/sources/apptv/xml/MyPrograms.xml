@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<menucontrol>9000</menucontrol>
+	<views>50,52,54,57,58</views>
+	<onload>ClearProperty(ShowScreenSettings,home)</onload>
+	<onunload>ClearProperty(ShowScreenSettings,home)</onunload>
+	<visible>Window.IsTopMost(programs)</visible>
+	<controls>
+		<control type="group">
+			<!-- Dim screen for fake busy dialog -->
+			<animation effect="fadediffuse" start="FFFFFFFF" end="FF404040" time="100" condition="String.IsEmpty(ListItem.Label) + String.IsEmpty(ListItem(1).Label) + System.IdleTime(1) + !Window.IsVisible(busydialog)">Conditional</animation>
+			<!-- Dim screen for fake Screen settings dialog -->
+			<animation effect="fadediffuse" start="FFFFFFFF" end="FF404040" time="100" condition="$EXP[isEnabledScreenSettings]">Conditional</animation>
+			<include>background</include>
+			<control type="group">
+				<visible>!$EXP[isActiveFullscreenWindow]</visible>
+				<include>overlayed-windowfade</include>
+				<include>fake-overlay</include>
+				<include content="screen-name">
+					<param name="screenlabel" value="$LOCALIZE[31029]"/>
+					<param name="listitems" value="Container.NumItems"/>
+				</include>
+				<control type="group"><!-- Various Views of Addons library -->
+					<include file="View-General.xml">ListView</include>
+					<include file="View-General.xml">IconView</include>
+					<include file="View-General.xml">WrapView</include>
+					<include file="View-General.xml">WallView</include>
+					<include file="View-General.xml">Coverflow</include>
+				</control>
+				<!-- Show a iOS style page indicator to show which focus group has the current focus -->
+				<!-- Focus group can be hidden or shown but is potentially focusable, that is it has not be disabled -->
+				<control type="group">
+					<visible>Control.IsVisible(50) | Control.IsVisible(52) | Control.IsVisible(58)</visible>
+					<include content="page-indicator">
+						<param name="indicatorleft" value="864" />
+						<param name="indicatortop" value="0" />
+						<param name="indicatorwidth" value="192" />
+						<param name="indicatorheight" value="48" />
+						<param name="indicatororientation" value="horizontal" />
+						<param name="grp1indicate" value="[ControlGroup(9000).HasFocus()|String.IsEqual(Window(home).Property(ShowScreenSettings),show)]" />
+						<param name="grp1visible" value="[!Skin.HasSetting(lock-screensettings)]" />
+						<param name="grp2indicate" value="[Control.HasFocus(50)|Control.HasFocus(52)|Control.HasFocus(58)]" />
+						<param name="grp2visible" value="[Control.IsVisible(50)|Control.IsVisible(52)|Control.IsVisible(58)]+[!Skin.HasSetting(lock-screensettings)|$EXP[isEnabledScrollbar]]" />
+						<param name="grp3indicate" value="[Control.HasFocus(1250)|Control.HasFocus(1252)|Control.HasFocus(1253)|Control.HasFocus(1258)]" />
+						<param name="grp3visible" value="[$EXP[isEnabledScrollbar]]" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Control.IsVisible(54) | Control.IsVisible(57)</visible>
+					<include content="page-indicator">
+						<param name="indicatorleft" value="0" />
+						<param name="indicatortop" value="225" />
+						<param name="indicatorwidth" value="48" />
+						<param name="indicatorheight" value="192" />
+						<param name="indicatororientation" value="vertical" />
+						<param name="grp1indicate" value="[ControlGroup(9000).HasFocus()|String.IsEqual(Window(home).Property(ShowScreenSettings),show)]" />
+						<param name="grp1visible" value="[!Skin.HasSetting(lock-screensettings)]" />
+						<param name="grp2indicate" value="[Control.HasFocus(54)|Control.HasFocus(57)]" />
+						<param name="grp2visible" value="[Control.IsVisible(54)|Control.IsVisible(57)]+[!Skin.HasSetting(lock-screensettings)|$EXP[isEnabledScrollbar]]" />
+						<param name="grp3indicate" value="[Control.HasFocus(1254)|Control.HasFocus(1257)]" />
+						<param name="grp3visible" value="[$EXP[isEnabledScrollbar]]" />
+					</include>
+				</control>
+			</control>
+			<include>touch-controls</include>
+		</control>
+		<control type="group"><!-- Screen Settings Menu -->
+			<top>1080</top>
+			<include>screen-settings</include>
+			<!-- Dialog background and title -->
+			<include content="dialogbackground-common">
+				<param name="dialogleft" value="622"/>
+				<param name="dialogtop" value="114"/>
+				<param name="dialogwidth" value="672"/>
+				<param name="dialogheight" value="820"/>
+				<param name="headingwidth" value="639"/>
+				<param name="headinglabel" value="$LOCALIZE[31557]$INFO[Container(9000).NumItems, (,)]"/>
+			</include>
+			<include content="dialog-touchclose">
+				<param name="closeleft" value="1262"/>
+				<param name="closetop" value="98"/>
+				<param name="onclickcondition1" value="!String.IsEqual(Window(home).Property(ShowScreenSettings),show)"/>
+				<param name="onclickaction1" value="SetProperty(ShowScreenSettings,show,home)"/>
+				<param name="onclickcondition2" value="String.IsEqual(Window(home).Property(ShowScreenSettings),show)"/>
+				<param name="onclickaction2" value="ClearProperty(ShowScreenSettings,home)"/>
+			</include>
+			<include content="page-offscreen-vertical">
+				<param name="indicator1left" value="942"/>
+				<param name="indicator1top" value="180"/>
+				<param name="indicator2left" value="942"/>
+				<param name="indicator2top" value="898"/>
+				<param name="indicatorsize" value="32"/>
+				<param name="indicatorcontainer" value="9000"/>
+			</include>
+			<control type="grouplist" id="9000">
+				<defaultcontrol>2</defaultcontrol>
+				<left>638</left>
+				<top>206</top>
+				<width>640</width>
+				<height>700</height>
+				<itemgap>0</itemgap>
+				<onright>ClearProperty(ShowScreenSettings,home)</onright>
+				<onright>50</onright>
+				<onleft>ClearProperty(ShowScreenSettings,home)</onleft>
+				<onleft>50</onleft>
+				<control type="button" id="2"><!-- View type -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[100]</label>
+				</control>
+				<control type="button" id="3"><!-- Sort by -->
+					<include>settings-screen-common</include>>
+					<label>$LOCALIZE[103]</label>
+				</control>
+				<control type="togglebutton" id="4"><!-- Sort direction -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[21429]: $LOCALIZE[21430]</label>
+					<altlabel>$LOCALIZE[21429]: $LOCALIZE[21431]</altlabel>
+				</control>
+				<control type="edit" id="19"><!-- Filter -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[587]</label>
+					<disabledcolor>disabled-text</disabledcolor>
+					<textwidth>510</textwidth>
+				</control>
+				<control type="button" id="1200"><!-- Player controls -->
+					<include>settings-screen-common</include>
+					<label>$LOCALIZE[16003] $LOCALIZE[478]</label>
+					<onclick>SetFocus(50)</onclick>
+					<onclick condition="String.IsEqual(Window(home).Property(ShowScreenSettings),show)">ClearProperty(ShowScreenSettings,home)</onclick>
+					<onclick>ActivateWindow(playercontrols)</onclick>
+					<visible>Player.HasMedia</visible>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

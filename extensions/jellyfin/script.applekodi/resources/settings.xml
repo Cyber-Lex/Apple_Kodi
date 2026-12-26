@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1"><section id="script.applekodi">
+<category id="compte" label="30001"><group id="1">
+ <setting id="serveur" type="string" label="30002" help=""><level>0</level><default></default><constraints><allowempty>true</allowempty></constraints><control type="edit" format="string"><heading>30002</heading></control></setting>
+ <setting id="utilisateur" type="string" label="30003" help=""><level>0</level><default></default><constraints><allowempty>true</allowempty></constraints><control type="edit" format="string"><heading>30003</heading></control></setting>
+ <setting id="connexion" type="action" label="30004" help=""><level>0</level><data>RunScript(script.applekodi,connexion)</data><control type="button" format="action"><close>true</close></control></setting>
+ <setting id="deconnexion" type="action" label="30005" help=""><level>0</level><data>RunScript(script.applekodi,deconnexion)</data><control type="button" format="action"><close>true</close></control></setting>
+</group></category>
+<category id="lecture" label="30010"><group id="1">
+ <setting id="convertir_av1" type="boolean" label="30011" help="30013"><level>0</level><default>true</default><control type="toggle"/></setting>
+ <setting id="debit" type="integer" label="30012" help=""><level>0</level><default>120</default><constraints><options><option label="30014">120</option><option label="30015">40</option><option label="30016">20</option><option label="30017">8</option></options></constraints><control type="spinner" format="string"/></setting>
+</group></category>
+<category id="apparence" label="30020"><group id="1">
+ <setting id="rotation" type="boolean" label="30021" help=""><level>0</level><default>true</default><control type="toggle"/></setting>
+ <setting id="police" type="action" label="30022" help="30023"><level>0</level><data>RunScript(script.applekodi,police)</data><control type="button" format="action"><close>true</close></control></setting>
+</group></category>
+</section></settings>

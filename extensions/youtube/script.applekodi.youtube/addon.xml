@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.applekodi.youtube" name="Apple Kodi TV YouTube" version="1.0.0" provider-name="Apple Kodi TV">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <import addon="plugin.video.youtube" version="7.0.0"/>
+  </requires>
+  <extension point="xbmc.python.script" library="default.py"><provides>video executable</provides></extension>
+  <extension point="xbmc.service" library="service.py" start="login"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="fr_FR">YouTube façon Apple Kodi TV</summary>
+    <summary lang="en_GB">YouTube, Apple Kodi TV style</summary>
+    <description lang="fr_FR">Interface YouTube pour TV inspirée de SmartTube : sections, suggestions, chapitres, commentaires, vitesse, qualité, saut des passages sponsorisés (SponsorBlock), connexion par QR code. Lecture par l'addon YouTube et le lecteur de Kodi. Sans Shorts.</description>
+    <description lang="en_GB">TV YouTube interface: QR code sign-in, thumbnail grid, playback through the YouTube addon and Kodi's player. No Shorts.</description>
+    <platform>all</platform><license>GPL-3.0-only</license>
+    <assets><icon>resources/icon.png</icon></assets>
+  </extension>
+</addon>

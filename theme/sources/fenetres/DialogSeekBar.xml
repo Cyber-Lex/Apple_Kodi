@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Apple Kodi TV : bandeau de lecture (avance, pause, recherche). Masqué pendant le lecteur Apple Kodi TV : condition d'origine conservée. -->
+<window>
+	<visible>[Player.Seeking | Player.DisplayAfterSeek | Player.Paused | Player.Forwarding | Player.Rewinding | !String.IsEmpty(Player.SeekNumeric)] + !Window.IsVisible(script-applekodi-lecteur.xml)</visible>
+	<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="200"/></animation>
+	<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="180"/></animation>
+	<controls>
+		<control type="group">
+			<visible>[Window.IsVisible(fullscreenvideo) | Window.IsVisible(visualisation)] + ![Window.IsVisible(fullscreeninfo) | Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | Window.IsVisible(sliderdialog) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(videobookmarks) | Window.IsVisible(subtitlesearch) | Window.IsVisible(osdsubtitlesettings)]</visible>
+			<!-- état : cercle de verre au centre -->
+			<control type="group">
+				<left>888</left><top>468</top>
+				<visible>Player.Paused | Player.Forwarding | Player.Rewinding | Player.Caching | !String.IsEmpty(Player.SeekNumeric)</visible>
+				<animation effect="zoom" start="90" end="100" center="auto" time="200" tween="cubic" easing="out">Visible</animation>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<include content="tv-verre"><param name="largeur" value="144"/><param name="hauteur" value="144"/><param name="texture" value="tv/verre.png"/></include>
+				<control type="image">
+					<left>36</left><top>36</top><width>72</width><height>72</height>
+					<texture>$VAR[TVEtatLecture]</texture>
+					<animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="Player.Caching + !Player.Paused">Conditional</animation>
+				</control>
+				<control type="label">
+					<left>-200</left><top>156</top><width>544</width><height>40</height>
+					<align>center</align><font>tv_libelle_fort</font><textcolor>tv_texte</textcolor><shadowcolor>80000000</shadowcolor>
+					<label>$INFO[Player.SeekNumeric]$VAR[TVVitesse]</label>
+				</control>
+			</control>
+			<!-- bas d'écran : dégradé, titre, barre, temps -->
+			<control type="image">
+				<left>0</left><top>680</top><width>1920</width><height>400</height>
+				<texture>tv/degrade-bas.png</texture>
+			</control>
+			<control type="label">
+				<left>tv_marge_x</left><top>860</top><width>1500</width><height>48</height>
+				<font>tv_libelle_fort</font><textcolor>tv_texte</textcolor><shadowcolor>80000000</shadowcolor>
+				<label>$VAR[TVTitreLecture]</label>
+				<visible>Window.IsVisible(fullscreenvideo)</visible>
+			</control>
+			<control type="group">
+				<left>tv_marge_x</left><top>932</top>
+				<control type="progress">
+					<width>1728</width><height>8</height>
+					<info>Player.ProgressCache</info>
+					<texturebg border="4">tv/barre-fond.png</texturebg><midtexture border="4" colordiffuse="66FFFFFF">tv/barre-plein.png</midtexture>
+					<visible>!VideoPlayer.Content(LiveTV)</visible>
+				</control>
+				<control type="progress">
+					<width>1728</width><height>8</height>
+					<info>Player.Progress</info>
+					<texturebg>tv/transparent.png</texturebg>
+					<visible>!VideoPlayer.Content(LiveTV)</visible>
+				</control>
+				<control type="progress">
+					<width>1728</width><height>8</height>
+					<info>PVR.EpgEventProgress</info>
+					<visible>VideoPlayer.Content(LiveTV)</visible>
+				</control>
+				<control type="ranges">
+					<top>-6</top><width>1728</width><height>20</height>
+					<righttexture border="1">tv/repere.png</righttexture>
+					<info>Player.Chapters</info>
+				</control>
+				<control type="slider" id="401">
+					<top>-8</top><width>1728</width><height>24</height>
+					<texturesliderbar>tv/transparent-24.png</texturesliderbar>
+					<textureslidernib>tv/curseur.png</textureslidernib>
+					<textureslidernibfocus>tv/curseur.png</textureslidernibfocus>
+					<action>seek</action>
+					<onleft>StepBack</onleft>
+					<onright condition="!Player.Paused">StepForward</onright>
+					<onright condition="Player.Paused">PlayerControl(FrameAdvance(1))</onright>
+					<visible>!VideoPlayer.Content(LiveTV)</visible>
+				</control>
+				<control type="slider" id="401">
+					<top>-8</top><width>1728</width><height>24</height>
+					<texturesliderbar>tv/transparent-24.png</texturesliderbar>
+					<textureslidernib>tv/curseur.png</textureslidernib>
+					<textureslidernibfocus>tv/curseur.png</textureslidernibfocus>
+					<info>PVR.TimeshiftProgressPlayPos</info>
+					<action>pvr.seek</action>
+					<visible>VideoPlayer.Content(LiveTV)</visible>
+				</control>
+				<control type="label">
+					<top>24</top><width>600</width><height>40</height>
+					<font>tv_second_fort</font><textcolor>tv_texte</textcolor><shadowcolor>80000000</shadowcolor>
+					<label>$VAR[TVTempsEcoule]</label>
+				</control>
+				<control type="label">
+					<left>1128</left><top>24</top><width>600</width><height>40</height>
+					<align>right</align><font>tv_second_fort</font><textcolor>tv_texte2</textcolor><shadowcolor>80000000</shadowcolor>
+					<label>$VAR[TVTempsRestant]</label>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>
